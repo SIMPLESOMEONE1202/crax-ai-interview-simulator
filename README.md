@@ -1,116 +1,127 @@
-# Kiro AI - Technical Interview System
+# 🚀 CRAX – AI Resume-Based Interview Simulator
 
-A structured, adaptive interview system that parses resumes, conducts technical interviews, and generates performance reports.
+An intelligent, resume-driven technical interview platform that simulates realistic technical and behavioral interviews using LLMs.
 
-## Features
+Built with **Next.js 14, TypeScript, TailwindCSS, Groq LLM APIs**, and dynamic difficulty adjustment.
 
-- **Resume Parsing**: Extract structured skills, projects, and experience from PDF/DOCX uploads
-- **Adaptive Interviewing**: Dynamic question generation based on resume data and previous answers
-- **Real-time Scoring**: Evaluate answers across multiple dimensions (clarity, depth, application, communication)
-- **Comprehensive Reports**: Generate detailed performance analysis with strengths, weaknesses, and study recommendations
-- **Minimal UI**: Clean, professional interface without chatbot elements
+---
 
-## Tech Stack
+## ✨ Features
 
-- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui
-- **Backend**: Next.js API routes, LLM integration
-- **Styling**: Minimal, professional design with Inter font
+- 📄 Resume Parsing (PDF supported)
+- 🧠 AI-powered Question Generation
+- 🎯 Difficulty Adjustment Engine
+- 🏆 Beginner / Intermediate / Advanced Modes
+- 💬 Behavioral + Technical Interview Modes
+- 📊 AI Evaluation & Scoring System
+- 📈 Final Performance Report
+- ⚡ Groq API Integration (High-Speed LLM Inference)
+- 🎨 Minimal Apple-Style UI
 
-## Project Structure
+---
+
+## 🏗 Tech Stack
+
+- **Frontend:** Next.js 14 (App Router), TypeScript
+- **Styling:** Tailwind CSS
+- **Backend:** Next.js API Routes
+- **LLM Provider:** Groq (LLaMA 3.3 70B / 8B)
+- **PDF Parsing:** pdf2json
+- **State Management:** React Hooks + LocalStorage
+
+---
+
+## 🧠 System Architecture
+
+1. User uploads resume
+2. Resume is parsed and structured via LLM
+3. Interview session initializes
+4. Questions generated dynamically based on:
+   - Resume skills
+   - Experience level
+   - Interview mode
+   - Previous performance
+5. Answers evaluated using weighted scoring
+6. Final AI-generated performance report displayed
+
+---
+
+## 🎯 Interview Modes
+
+- Standard Interview
+- Deep Dive Technical
+- Behavioral Focus
+
+## 📊 Experience Levels
+
+- Beginner
+- Intermediate
+- Advanced
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/crax-ai-interview-simulator.git
+cd crax-ai-interview-simulator
+```
+
+### 2️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Add Environment Variables
+
+Create `.env.local`:
 
 ```
-/app/
-  page.tsx                → Landing page
-  /interview/page.tsx     → Interview screen
-  /report/page.tsx        → Final report
-  /api/
-    /parse-resume/route.ts
-    /generate-question/route.ts
-    /evaluate-answer/route.ts
-    /generate-report/route.ts
-    /llm/route.ts
-/lib/
-  llm.ts                  → LLM integration
-  scoring.ts              → Scoring logic
-  resume-schema.ts        → Resume validation
-/types/
-  interview.ts            → TypeScript definitions
+GROQ_API_KEY=your_api_key_here
 ```
 
-## Setup
+### 4️⃣ Run Dev Server
 
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev
+```
 
-2. **Configure LLM Integration**:
-   - Replace the mock LLM API in `/app/api/llm/route.ts` with your preferred LLM service (OpenAI, Anthropic, etc.)
-   - Add your API keys to environment variables
+Visit:
 
-3. **Run development server**:
-   ```bash
-   npm run dev
-   ```
+```
+http://localhost:3000
+```
 
-4. **Open application**:
-   Navigate to `http://localhost:3000`
+---
 
-## Usage
+## 🚀 Future Improvements
 
-1. **Upload Resume**: Upload PDF, DOCX, or TXT resume file
-2. **Select Mode**: Choose interview type (Standard, Deep Dive, Behavioral)
-3. **Start Interview**: System parses resume and generates first question
-4. **Answer Questions**: Respond to adaptive technical questions (max 10)
-5. **View Report**: Get comprehensive performance analysis
+- Voice-based interview mode
+- Real-time speech analysis
+- Multi-language support
+- User authentication
+- Interview history dashboard
+- Cloud deployment (Vercel)
 
-## Core Logic
+---
 
-### Resume Parsing
-- Extracts skills, projects, tech stack, experience level, and risk areas
-- Returns structured JSON matching `ResumeData` type
-- Validates data integrity before proceeding
+## 🏆 Why This Project Stands Out
 
-### Interview Engine
-- Generates questions based on resume content
-- Adjusts difficulty based on answer scores (increase if >7, decrease if <4)
-- Maintains interview state and transcript
+- Dynamic LLM-driven question generation
+- Adaptive difficulty scaling
+- Structured resume intelligence extraction
+- Realistic interview simulation logic
+- Production-ready API architecture
 
-### Scoring System
-- **Clarity**: 25% weight
-- **Depth**: 25% weight  
-- **Application**: 20% weight
-- **Communication**: 30% weight
+---
 
-### Report Generation
-- Analyzes complete interview transcript
-- Identifies strengths, weaknesses, and red flags
-- Provides targeted study recommendations
+## 📜 License
 
-## LLM Integration
+MIT License
 
-The system uses structured prompts for:
+---
 
-1. **Resume Extraction**: Strict JSON extraction with no explanations
-2. **Question Generation**: Professional interviewer tone, single precise questions
-3. **Answer Evaluation**: Structured scoring across four dimensions
-4. **Report Generation**: Comprehensive analysis with actionable insights
-
-## Customization
-
-- **Modify scoring weights** in `/lib/scoring.ts`
-- **Adjust question difficulty logic** in `/lib/scoring.ts`
-- **Update UI styling** in component files and `globals.css`
-- **Extend resume schema** in `/lib/resume-schema.ts`
-
-## Production Deployment
-
-1. Replace mock LLM API with production service
-2. Add proper error handling and logging
-3. Implement file upload validation and security
-4. Add database for session persistence (optional)
-5. Configure environment variables for API keys
-
-## License
-
-MIT License - see LICENSE file for details
+Built with ❤️ by Rudra Raj
